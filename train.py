@@ -51,14 +51,9 @@ def build_pipeline() -> Pipeline:
     classifier = MLPClassifier(
         hidden_layer_sizes=(64, 32),
         activation="relu",
-        solver="adam",
-        alpha=0.0005,
-        batch_size=32,
-        learning_rate_init=0.001,
-        max_iter=500,
-        early_stopping=True,
-        validation_fraction=0.15,
-        n_iter_no_change=25,
+        solver="lbfgs",
+        alpha=0.001,
+        max_iter=300,
         random_state=RANDOM_STATE,
     )
     return Pipeline(
@@ -159,6 +154,8 @@ def main() -> None:
             "classifier": "MLPClassifier",
             "hidden_layer_sizes": [64, 32],
             "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.001,
             "max_features": 5000,
             "ngram_range": [1, 2],
             "random_state": RANDOM_STATE,
@@ -177,4 +174,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
